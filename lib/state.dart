@@ -24,8 +24,9 @@ class ProfileData {
 }
 
 class AppState {
-  static final ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.light);
-  
+  static final ValueNotifier<ThemeMode> themeNotifier =
+      ValueNotifier(ThemeMode.light);
+
   static final ValueNotifier<ProfileData> profileNotifier = ValueNotifier(
     ProfileData(
       name: '',
@@ -70,19 +71,36 @@ class AppState {
         final data = userDoc.data() ?? {};
         final legacyData = legacyDoc?.data() ?? {};
 
-        final firestoreName = (data['name'] ?? legacyData['name'] ?? user.displayName) as String?;
-        final firestoreTitle = (data['title'] ?? legacyData['title']) as String?;
-        final firestoreEmail = (data['email'] ?? legacyData['email'] ?? user.email) as String?;
-        final firestorePhone = (data['phone'] ?? legacyData['phone']) as String?;
-        final firestoreLocation = (data['location'] ?? legacyData['location']) as String?;
-        final firestoreImagePath = (data['imagePath'] ?? legacyData['imagePath'] ?? user.photoURL) as String?;
+        final firestoreName =
+            (data['name'] ?? legacyData['name'] ?? user.displayName) as String?;
+        final firestoreTitle =
+            (data['title'] ?? legacyData['title']) as String?;
+        final firestoreEmail =
+            (data['email'] ?? legacyData['email'] ?? user.email) as String?;
+        final firestorePhone =
+            (data['phone'] ?? legacyData['phone']) as String?;
+        final firestoreLocation =
+            (data['location'] ?? legacyData['location']) as String?;
+        final firestoreImagePath = (data['imagePath'] ??
+            legacyData['imagePath'] ??
+            user.photoURL) as String?;
 
-        if (firestoreName != null && firestoreName.isNotEmpty) name = firestoreName;
-        if (firestoreTitle != null && firestoreTitle.isNotEmpty) title = firestoreTitle;
-        if (firestoreEmail != null && firestoreEmail.isNotEmpty) email = firestoreEmail;
-        if (firestorePhone != null && firestorePhone.isNotEmpty) phone = firestorePhone;
-        if (firestoreLocation != null && firestoreLocation.isNotEmpty) location = firestoreLocation;
-        
+        if (firestoreName != null && firestoreName.isNotEmpty) {
+          name = firestoreName;
+        }
+        if (firestoreTitle != null && firestoreTitle.isNotEmpty) {
+          title = firestoreTitle;
+        }
+        if (firestoreEmail != null && firestoreEmail.isNotEmpty) {
+          email = firestoreEmail;
+        }
+        if (firestorePhone != null && firestorePhone.isNotEmpty) {
+          phone = firestorePhone;
+        }
+        if (firestoreLocation != null && firestoreLocation.isNotEmpty) {
+          location = firestoreLocation;
+        }
+
         // Prioritize non-null image path
         if (firestoreImagePath != null && firestoreImagePath.isNotEmpty) {
           imagePath = firestoreImagePath;
